@@ -61,7 +61,7 @@ for c in companies:
 ```
 
 ```bash
-curl -X POST "https://api-scope--career-site-ats-jobs-api.apify.actor" \
+curl -X POST "https://api.apify.com/v2/acts/api_scope~career-site-ats-jobs-api/run-sync-get-dataset-items" \
   -H "Authorization: Bearer $APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"mode":"jobs","query":"engineer","countries":["US","DE"],"workplace_type":"remote","limit":25}'
