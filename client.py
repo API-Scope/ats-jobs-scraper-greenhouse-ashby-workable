@@ -15,7 +15,7 @@ import urllib.request
 from typing import Any
 
 ACTOR_ID = "api_scope~career-site-ats-jobs-api"
-STANDBY_URL = "https://api-scope--career-site-ats-jobs-api.apify.actor"
+STANDBY_URL = "https://api.apify.com/v2/acts/api_scope~career-site-ats-jobs-api/run-sync-get-dataset-items"
 
 
 def search_ats_jobs(
@@ -57,8 +57,9 @@ def search_ats_jobs(
             headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.loads(resp.read().decode("utf-8")).get("items") or []
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data if isinstance(data, list) else (data.get("items") or [])
 
     url = f"https://api.apify.com/v2/acts/{ACTOR_ID}/run-sync-get-dataset-items?token={token}"
     req = urllib.request.Request(
